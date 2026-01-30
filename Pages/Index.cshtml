@@ -1,0 +1,45 @@
+﻿@page
+@model IndexModel
+
+<div class="container mt-4">
+    <h3>Product Management (Data Controls)</h3>
+
+    <form method="post" asp-page-handler="Save" class="border p-3 mb-4 shadow-sm">
+        <input type="hidden" asp-for="ProductObj.Id" />
+        <div class="row">
+            <div class="col"><input asp-for="ProductObj.Name" class="form-control" placeholder="Product Name" required /></div>
+            <div class="col"><input asp-for="ProductObj.Price" class="form-control" placeholder="Price" required /></div>
+            <div class="col"><button type="submit" class="btn btn-primary">Save Product</button></div>
+        </div>
+    </form>
+
+    <table class="table table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr><th>Name</th><th>Price</th><th>Actions</th></tr>
+        </thead>
+        <tbody>
+            @foreach (var p in Model.ProductList) {
+                <tr>
+                    <td>@p.Name</td>
+                    <td>@p.Price</td>
+                    <td>
+                        <button type="button"
+                                class="btn btn-warning btn-sm"
+                                onclick="editProduct(@p.Id, '@p.Name', @p.Price)">Edit</button>
+                        <form method="post" asp-page-handler="Delete" asp-route-id="@p.Id" style="display:inline;">
+                            <button class="btn btn-danger btn-sm">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<script>
+    function editProduct(id, name, price) {
+        document.querySelector('[name="ProductObj.Id"]').value = id;
+        document.querySelector('[name="ProductObj.Name"]').value = name;
+        document.querySelector('[name="ProductObj.Price"]').value = price;
+    }
+</script>
